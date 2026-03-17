@@ -1,0 +1,96 @@
+.dashboard-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+}
+
+.main-title {
+  text-align: center;
+  font-size: 54px;
+  margin-bottom: 5px;
+  color: #6a0572;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 32px;
+  color: #444;
+  margin-bottom: 35px;
+}
+
+.statistics-section {
+  width: 100%;
+}
+
+.stats-title {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 25px;
+  color: #6a0572;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 35px;
+  border-radius: 22px;
+  border-left: 6px solid #ff6f91;
+  box-shadow: 0 10px 20px rgba(255,182,193,0.3);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 30px rgba(255,182,193,0.5);
+}
+
+.stat-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+  color: #ff6f91;
+}
+
+.stat-card h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: #6a0572;
+}
+
+.stat-value {
+  font-size: 34px;
+  font-weight: bold;
+  color: #ff6f91;
+}
+
+.stat-subtext {
+  color: #555;
+  font-size: 14px;
+}
+
+.features-btn-box {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.features-btn {
+  background: linear-gradient(135deg,#ff6f91,#ff9671);
+  color: white;
+  padding: 18px 40px;
+  font-size: 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.features-btn:hover {
+  background: #ff6f91;
+  transform: scale(1.05);
+}

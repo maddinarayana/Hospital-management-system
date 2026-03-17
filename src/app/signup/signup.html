@@ -1,0 +1,76 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <!-- Toast Notification -->
+      <div *ngIf="showToast" [ngClass]="'toast-notification ' + (toastType === 'success' ? 'toast-success' : 'toast-error')">
+        <div class="toast-content">
+          <span>{{ toastMessage }}</span>
+          <button class="toast-close" (click)="closeToast()">✕</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="text-center">Sign Up</h2>
+        </div>
+        <div class="card-body">
+
+          <!-- Error Message -->
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Success Message -->
+          <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show">
+            {{ successMessage }}
+          </div>
+
+          <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="name" formControlName="name" placeholder="Enter your full name">
+              <div *ngIf="signupForm.get('name')?.invalid && signupForm.get('name')?.touched" class="text-danger small mt-1">
+                <div *ngIf="signupForm.get('name')?.errors?.['required']">Name is required.</div>
+                <div *ngIf="signupForm.get('name')?.errors?.['minlength']">Name must be at least 2 characters.</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="email" formControlName="email" placeholder="Enter your email">
+              <div *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched" class="text-danger small mt-1">
+                <div *ngIf="signupForm.get('email')?.errors?.['required']">Email is required.</div>
+                <div *ngIf="signupForm.get('email')?.errors?.['email']">Please enter a valid email.</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+              <input type="password" class="form-control" id="password" formControlName="password" placeholder="Enter password (min 6 characters)">
+              <div *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched" class="text-danger small mt-1">
+                <div *ngIf="signupForm.get('password')?.errors?.['required']">Password is required.</div>
+                <div *ngIf="signupForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+              <input type="password" class="form-control" id="confirmPassword" formControlName="confirmPassword" placeholder="Confirm your password">
+              <div *ngIf="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched" class="text-danger small mt-1">
+                <div *ngIf="signupForm.get('confirmPassword')?.errors?.['required']">Confirm Password is required.</div>
+                <div *ngIf="signupForm.get('confirmPassword')?.errors?.['mismatch']">Passwords do not match.</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+          </form>
+
+          <div class="text-center mt-3">
+            <p>Already have an account? <a routerLink="/login" class="btn btn-link">Login</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -8,7 +8,7 @@
   },
   "include": [
     "src/**/*.ts"
-  ],
+, "src/app/mock-data"  ],
   "exclude": [
     "src/**/*.spec.ts"
   ]

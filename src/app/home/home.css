@@ -1,0 +1,91 @@
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  color: white !important;
+  text-align: center; /* Center title */
+  flex-grow: 1;
+}
+
+.hero-section {
+  flex: 1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.hero-section .display-3 {
+  color: white;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hero-section .lead {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.5rem;
+}
+
+.features {
+  margin-top: 3rem;
+}
+
+.features .card {
+  border: none;
+  border-radius: 12px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.features .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+.features .card-body {
+  padding: 2rem 1.5rem;
+}
+
+.features .card-title {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.features .card-text {
+  color: #718096;
+  font-size: 0.95rem;
+}
+
+footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer p {
+  color: rgba(255, 255, 255, 0.8);
+}
+.navbar-brand {
+  font-size: 2.5rem;   /* Increase size */
+  font-weight: 700;    /* Make it bold */
+  color: white !important;
+  text-align: center;
+  flex-grow: 1;
+  letter-spacing: 1px; /* Optional: spacing for a more prominent look */
+}
+.hero-section .display-3 {
+  font-size: 4rem;        /* Bigger font size */
+  font-weight: 900;       /* Extra bold */
+  color: #ffffff;         /* Bright white text */
+  text-transform: uppercase; /* Optional: make it all caps */
+  letter-spacing: 2px;    /* Adds spacing between letters */
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* Stronger shadow for depth */
+  margin-bottom: 1.5rem;
+}

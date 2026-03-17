@@ -1,0 +1,76 @@
+<div class="patient">
+  <!-- Dynamic Title -->
+  <h2 class="form-title">
+    <span *ngIf="showAddPage">➕ Add Patient</span>
+    <span *ngIf="showEditPage">✏️ Edit Patient</span>
+    <span *ngIf="!showAddPage && !showEditPage">🧑‍⚕️ Patient Management</span>
+  </h2>
+
+  <!-- Toast Messages -->
+  <div *ngIf="errorMessage" class="error-toast">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success-toast">{{ successMessage }}</div>
+
+  <!-- Patient List -->
+  <div *ngIf="!showAddPage && !showEditPage">
+    <table class="patient-table">
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let patient of patients">
+          <td>{{ patient.id || '-' }}</td>
+          <td>{{ patient.name }}</td>
+          <td>{{ patient.age }}</td>
+          <td>{{ patient.gender }}</td>
+          <td>{{ patient.phone }}</td>
+          <td>
+            <button class="edit-btn" (click)="openEditPage(patient)">Edit</button>
+            <button class="delete-btn" (click)="deletePatient(patient.id)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="patients.length === 0">
+          <td colspan="6">No patients found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button class="add-btn" (click)="openAddPage()">➕ Add Patient</button>
+  </div>
+
+  <!-- Add Patient Form -->
+  <div *ngIf="showAddPage" class="add-patient">
+    <form class="patient-form" (ngSubmit)="addPatient()" #form="ngForm">
+      <input name="name" [(ngModel)]="newPatient.name" placeholder="Patient Name" required />
+      <input type="number" name="age" [(ngModel)]="newPatient.age" placeholder="Age" required />
+      <select name="gender" [(ngModel)]="newPatient.gender" required>
+        <option value="" disabled selected>Gender</option>
+        <option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option>
+      </select>
+      <input name="phone" [(ngModel)]="newPatient.phone" placeholder="Phone Number" maxlength="10" required />
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Save Patient</button>
+        <button type="button" class="cancel-btn" (click)="cancelAdd()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Edit Patient Form -->
+  <div *ngIf="showEditPage" class="add-patient">
+    <form class="patient-form" (ngSubmit)="updatePatient()" #form="ngForm">
+      <input name="name" [(ngModel)]="editPatient!.name" placeholder="Patient Name" required />
+      <input type="number" name="age" [(ngModel)]="editPatient!.age" placeholder="Age" required />
+      <select name="gender" [(ngModel)]="editPatient!.gender" required>
+        <option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option>
+      </select>
+      <input name="phone" [(ngModel)]="editPatient!.phone" placeholder="Phone Number" maxlength="10" required />
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Update Patient</button>
+        <button type="button" class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

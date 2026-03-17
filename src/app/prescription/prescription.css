@@ -1,0 +1,282 @@
+/* Prescription Component Styles (Updated with Larger Fonts) */
+
+/* General Container */
+.container-fluid {
+  margin: 0;
+  padding: 30px;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f4f6fa, #e8f0fe);
+  min-height: 100vh;
+}
+
+/* Heading */
+h1 {
+  color: #1f3c88;
+  font-weight: 700;
+  font-size: 2.6rem;   /* increased */
+  text-align: center;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #3f51b5;
+  padding-bottom: 14px;
+}
+
+h1 i {
+  margin-right: 12px;
+  color: #3f51b5;
+  font-size: 1.8rem;   /* icon bigger */
+}
+
+/* Card Styles */
+.card {
+  border: none;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  background-color: #ffffff;
+  margin-bottom: 25px;
+  font-size: 1.05rem;   /* card text bigger */
+}
+
+.card-header {
+  border-radius: 16px 16px 0 0;
+  padding: 20px 24px;
+  font-weight: 600;
+  font-size: 1.2rem;   /* header bigger */
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  color: #fff;
+  text-align: center;
+}
+
+/* Table Styles */
+.table {
+  font-size: 1.05rem;   /* increased */
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  text-align: center;
+  table-layout: auto;
+}
+
+.table th {
+  font-size: 1.1rem;   /* bigger headers */
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.table td {
+  padding: 16px;
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+.table td:last-child {
+  white-space: nowrap;
+  min-width: 180px;
+}
+
+/* Badge Styles */
+.badge {
+  padding: 8px 14px;
+  font-size: 0.95rem;   /* bigger */
+  font-weight: 600;
+  border-radius: 20px;
+}
+
+/* Button Styles */
+.btn-primary {
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  border: none;
+  padding: 12px 24px;   /* bigger */
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;      /* bigger text */
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.9rem;    /* slightly bigger */
+  border-radius: 6px;
+}
+
+/* Form Styles */
+.form-control {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px 14px;   /* bigger */
+  font-size: 1rem;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #1f3c88;
+  margin-bottom: 10px;
+  font-size: 1rem;      /* bigger */
+}
+
+.form-text {
+  color: #6c757d;
+  font-size: 0.9rem;    /* bigger */
+}
+
+/* Alert Styles */
+.alert {
+  border: none;
+  border-radius: 10px;
+  padding: 18px 22px;
+  font-weight: 600;
+  font-size: 1rem;      /* bigger */
+  text-align: center;
+  margin: 0 auto 20px auto;
+  width: 80%;
+}
+
+.alert-success,
+.alert-danger,
+.alert-info {
+  font-size: 1rem;
+}
+
+/* Medication Card */
+.card-body {
+  padding: 24px;
+  font-size: 1.05rem;   /* bigger */
+}
+
+/* Gap Utility for Buttons */
+.gap-2 {
+  gap: 12px !important;
+}
+
+/* Modal Overlay Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  color: white;
+  border-radius: 16px 16px 0 0;
+}
+
+.modal-header h4 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.modal-header .btn-close {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-body h6 {
+  font-weight: 700;
+  color: #666;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.modal-body .list-group {
+  border: none;
+}
+
+.modal-body .list-group-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.modal-body .list-group-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-radius: 0 0 16px 16px;
+  background: #f8f9fa;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;    /* still bigger on mobile */
+  }
+
+  .table {
+    font-size: 0.95rem;
+  }
+
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+}

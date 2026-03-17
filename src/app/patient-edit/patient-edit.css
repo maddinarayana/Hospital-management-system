@@ -1,0 +1,84 @@
+.edit-patient {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f6fa;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.edit-patient h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.edit-card {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  padding: 30px 25px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.edit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.edit-form input,
+.edit-form select {
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.edit-form input:focus,
+.edit-form select:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 6px rgba(52,152,219,0.4);
+  outline: none;
+}
+
+.update-btn {
+  background-color: #27ae60;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.update-btn:hover {
+  background-color: #1e8449;
+  transform: translateY(-2px);
+}
+
+.success-message {
+  text-align: center;
+  color: #27ae60;
+  background-color: #eafaf1;
+  border: 1px solid #27ae60;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  animation: fadeIn 0.5s ease-in-out;
+  margin-top: 10px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

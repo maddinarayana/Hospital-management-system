@@ -1,0 +1,114 @@
+<div class="billing">
+  <!-- Title bar (dynamic) -->
+  <h2 class="form-title">
+    <span *ngIf="showAddPage">➕ Add Bill</span>
+    <span *ngIf="showEditPage">✏️ Edit Bill</span>
+    <span *ngIf="!showAddPage && !showEditPage">💳 Billing Management</span>
+  </h2>
+
+  <!-- Toast Messages -->
+  <div *ngIf="errorMessage" class="error-toast">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success-toast">{{ successMessage }}</div>
+
+  <!-- List view -->
+  <div *ngIf="!showAddPage && !showEditPage" class="list-area">
+    <table class="billing-table">
+      <thead>
+        <tr>
+          <th>ID</th><th>Patient</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of billings">
+          <td>{{ b.id || '-' }}</td>
+          <td>{{ b.patientName }}</td>
+          <td>₹ {{ b.amount }}</td>
+          <td>{{ b.date }}</td>
+          <td>{{ b.status }}</td>
+          <td>
+            <button class="edit-btn" (click)="openEditPage(b)">Edit</button>
+            <button class="delete-btn" (click)="deleteBill(b.id)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="billings.length === 0">
+          <td colspan="6">No billing records found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Floating Add button -->
+    <button class="add-btn" (click)="openAddPage()">➕ Add Bill</button>
+  </div>
+
+  <!-- Add Billing full-page form -->
+  <div *ngIf="showAddPage" class="add-bill">
+    <form class="billing-form" (ngSubmit)="addBill()" #form="ngForm">
+
+      <input name="patientName" [(ngModel)]="newBill.patientName" placeholder="Patient Name" required />
+
+      <input
+        name="amount"
+        [(ngModel)]="newBill.amount"
+        placeholder="Amount (INR)"
+        maxlength="10"
+        required
+        (keypress)="allowOnlyNumbers($event)"
+      />
+
+      <input name="date" type="date" [(ngModel)]="newBill.date" [max]="today" required />
+
+      <select name="status" [(ngModel)]="newBill.status" required>
+        <option value="" disabled selected>Select Status</option>
+        <option value="Paid">Paid</option>
+        <option value="Unpaid">Unpaid</option>
+      </select>
+
+      <input name="notes" [(ngModel)]="newBill.notes" placeholder="Notes (optional)" />
+
+      <small class="error" *ngIf="isInvalidAmount(newBill.amount)">
+        Amount must be greater than 0
+      </small>
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Save Bill</button>
+        <button type="button" class="cancel-btn" (click)="cancelAdd()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Edit Billing full-page form -->
+  <div *ngIf="showEditPage" class="add-bill">
+    <form class="billing-form" (ngSubmit)="updateBill()" #editForm="ngForm">
+
+      <input name="patientName" [(ngModel)]="editBill!.patientName" placeholder="Patient Name" required />
+
+      <input
+        name="amount"
+        [(ngModel)]="editBill!.amount"
+        placeholder="Amount (INR)"
+        maxlength="10"
+        required
+        (keypress)="allowOnlyNumbers($event)"
+      />
+
+      <input name="date" type="date" [(ngModel)]="editBill!.date" [max]="today" required />
+
+      <select name="status" [(ngModel)]="editBill!.status" required>
+        <option value="" disabled>Select Status</option>
+        <option value="Paid">Paid</option>
+        <option value="Unpaid">Unpaid</option>
+      </select>
+
+      <input name="notes" [(ngModel)]="editBill!.notes" placeholder="Notes (optional)" />
+
+      <small class="error" *ngIf="isInvalidAmount(editBill?.amount)">
+        Amount must be greater than 0
+      </small>
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Update Bill</button>
+        <button type="button" class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

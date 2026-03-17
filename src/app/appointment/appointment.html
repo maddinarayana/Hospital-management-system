@@ -1,0 +1,92 @@
+<div class="appointment">
+  <!-- Title bar -->
+  <h2 class="form-title">
+    <span *ngIf="!showAddPage && !showEditPage">📅 Appointments Management</span>
+  </h2>
+
+  <!-- Toasts -->
+  <div *ngIf="errorMessage" class="error-toast">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success-toast">{{ successMessage }}</div>
+
+  <!-- List view (full page) -->
+  <div *ngIf="!showAddPage && !showEditPage" class="list-area">
+    <table class="appointment-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of appointments">
+          <td>{{ a.id || '-' }}</td>
+          <td>{{ a.patientName }}</td>
+          <td>{{ a.doctorName }}</td>
+          <td>{{ a.date }}</td>
+          <td>{{ a.time }}</td>
+          <td>{{ a.status }}</td>
+          <td>
+            <button class="edit-btn" (click)="openEditPage(a)">Edit</button>
+            <button class="delete-btn" (click)="deleteAppointment(a.id)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="appointments.length === 0">
+          <td colspan="7">No appointments found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button class="add-btn" (click)="openAddPage()">➕ Add Appointment</button>
+  </div>
+
+  <!-- Add Appointment full-page form (centered card) -->
+  <div *ngIf="showAddPage" class="add-appointment">
+    <form class="appointment-form" (ngSubmit)="addAppointment()" #form="ngForm">
+      <h3 class="card-title">➕ Add New Appointment</h3>
+
+      <input name="patientName" [(ngModel)]="newAppointment.patientName" placeholder="Patient Name" required />
+      <input name="doctorName" [(ngModel)]="newAppointment.doctorName" placeholder="Doctor Name" required />
+      <input name="date" type="date" [(ngModel)]="newAppointment.date" required />
+      <input name="time" type="time" [(ngModel)]="newAppointment.time" required />
+      <select name="status" [(ngModel)]="newAppointment.status" required>
+        <option value="" disabled selected>Select Status</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Save Appointment</button>
+        <button type="button" class="cancel-btn" (click)="cancelAdd()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Edit Appointment full-page form (centered card) -->
+  <div *ngIf="showEditPage" class="add-appointment">
+    <form class="appointment-form" (ngSubmit)="updateAppointment()" #editForm="ngForm">
+      <h3 class="card-title">✏️ Edit Appointment</h3>
+
+      <input name="patientName" [(ngModel)]="editingAppointment!.patientName" placeholder="Patient Name" required />
+      <input name="doctorName" [(ngModel)]="editingAppointment!.doctorName" placeholder="Doctor Name" required />
+      <input name="date" type="date" [(ngModel)]="editingAppointment!.date" required />
+      <input name="time" type="time" [(ngModel)]="editingAppointment!.time" required />
+      <select name="status" [(ngModel)]="editingAppointment!.status" required>
+        <option value="" disabled>Select Status</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Update Appointment</button>
+        <button type="button" class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

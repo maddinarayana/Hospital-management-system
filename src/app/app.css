@@ -1,0 +1,44 @@
+/* Centered header container */
+.header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+/* Main title */
+.header-container h1 {
+  font-size: 3rem; /* Big size */
+  font-weight: 700;
+  color: #0e1114; /* Bright blue */
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.2); /* Soft shadow */
+  margin: 0;
+  animation: fadeInDown 1s ease; /* Smooth entrance */
+}
+
+/* Decorative horizontal line */
+.header-container hr {
+  width: 250px;
+  border: 2px solid #030b12;
+  border-radius: 5px;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .header-container h1 {
+    font-size: 2rem;
+  }
+
+  .header-container hr {
+    width: 150px;
+  }
+}

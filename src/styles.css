@@ -1,1 +1,16 @@
-/* You can add global styles to this file, and also import other style files */
+ /* body {
+  background-image: url('C:/Users/MaddiNarayana/OneDrive - CES Limited/Desktop/hospital-management-system/hospital-management-system/src/app/assets/OIP (2).webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}  */
+  
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #a4aac1, #54b5d0);
+}
+

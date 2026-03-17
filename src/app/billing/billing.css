@@ -1,0 +1,272 @@
+/* General page */
+.billing {
+  padding: 30px;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f6fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Title bar (centered, prominent) */
+.form-title {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 20px auto 30px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 1100px;
+  box-shadow: 0 8px 24px rgba(31,60,136,0.18);
+}
+
+/* Toast messages */
+.error-toast {
+  background: #f56565;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  margin: 1rem auto;
+  text-align: center;
+  border-radius: 6px;
+  max-width: 800px;
+  font-weight: 600;
+}
+
+.success-toast {
+  background: #48bb78;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  margin: 1rem auto;
+  text-align: center;
+  border-radius: 6px;
+  max-width: 800px;
+  font-weight: 600;
+}
+
+/* List area wrapper */
+.list-area {
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 20px;
+}
+
+/* Billing Table */
+.billing-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.billing-table th,
+.billing-table td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.billing-table th {
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.billing-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.billing-table tbody tr:hover {
+  background-color: #e8f0fe;
+  transform: scale(1.01);
+  transition: 0.3s;
+}
+
+/* Action Buttons in Table */
+.billing-table button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+  margin: 2px;
+}
+
+.billing-table .edit-btn {
+  background-color: #f39c12;
+}
+.billing-table .edit-btn:hover {
+  background-color: #e67e22;
+}
+
+.billing-table .delete-btn {
+  background-color: #e74c3c;
+}
+.billing-table .delete-btn:hover {
+  background-color: #c0392b;
+}
+
+.billing-table td[colspan] {
+  font-style: italic;
+  color: #666;
+  text-align: center;
+  padding: 15px;
+}
+
+/* Floating Add button (bottom-right) */
+.add-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  z-index: 60;
+}
+
+.add-btn:hover {
+  background: linear-gradient(135deg, #3f51b5, #1f3c88);
+  transform: translateY(-2px);
+}
+
+/* Full-page Add/Edit form (centered) */
+.add-bill {
+  min-height: calc(100vh - 120px); /* leave room for title */
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+  padding: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Card form */
+.billing-form {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: slideUp 0.5s ease;
+  margin: 0 auto;
+}
+
+/* Form heading inside card */
+.billing-form h2,
+.card-title {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f3c88;
+  -webkit-text-fill-color: initial;
+}
+
+/* Inputs and selects */
+.billing-form input,
+.billing-form select,
+.billing-form textarea {
+  padding: 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.billing-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.billing-form input:focus,
+.billing-form select:focus,
+.billing-form textarea:focus {
+  border-color: #1f3c88;
+  box-shadow: 0 0 8px rgba(31,60,136,0.3);
+  outline: none;
+}
+
+/* Validation error messages */
+.error {
+  color: #c0392b;
+  font-size: 0.9rem;
+  margin-top: -8px;
+  display: block;
+}
+
+/* Action buttons in form */
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-actions button:first-child {
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  color: #fff;
+}
+.form-actions button:first-child:hover {
+  background: linear-gradient(135deg, #3f51b5, #1f3c88);
+  transform: translateY(-2px);
+}
+
+.form-actions button:last-child {
+  background: #f44336;
+  color: #fff;
+}
+.form-actions button:last-child:hover {
+  background: #c62828;
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .form-title { font-size: 2rem; padding: 0.75rem; }
+  .billing-form { padding: 28px; max-width: 92%; }
+  .billing-table th, .billing-table td { padding: 10px; font-size: 13px; }
+  .add-btn { bottom: 18px; right: 18px; padding: 12px 18px; }
+}

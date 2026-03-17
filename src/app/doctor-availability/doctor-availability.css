@@ -1,0 +1,413 @@
+/* Doctor Availability Component Styles (Stylish Version) */
+
+/* Heading */
+h1 {
+  color: #1f3c88;
+  font-weight: 700;
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #3f51b5;
+  padding-bottom: 12px;
+  animation: fadeInDown 0.6s ease;
+}
+
+h1 i {
+  margin-right: 12px;
+  color: #3f51b5;
+  font-size: 1.8rem;
+}
+
+/* Doctor Card */
+.doctor-card {
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  padding: 20px;
+  text-align: center;
+}
+
+.doctor-card:hover {
+  border-color: #3f51b5;
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(63,81,181,0.25) !important;
+}
+
+/* Doctor Avatar */
+.doctor-avatar,
+.doctor-avatar-large {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 15px auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.doctor-avatar {
+  font-size: 4rem;
+  height: 100px;
+  width: 100px;
+}
+
+.doctor-avatar-large {
+  font-size: 6rem;
+  height: 150px;
+  width: 150px;
+}
+
+/* Card */
+.card {
+  border: none;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12) !important;
+}
+
+/* Form Controls */
+.form-label {
+  font-weight: 600;
+  color: #1f3c88;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.form-select {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.form-select:focus {
+  border-color: #3f51b5;
+  box-shadow: 0 0 6px rgba(63,81,181,0.3);
+  outline: none;
+}
+
+/* Button Group */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-group .btn {
+  flex: 1;
+  min-width: 90px;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Buttons */
+.btn-outline-primary {
+  color: #3f51b5;
+  border: 2px solid #3f51b5;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary.active {
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(63,81,181,0.3);
+}
+
+.btn-outline-success {
+  color: #28a745;
+  border: 2px solid #28a745;
+}
+
+.btn-outline-success:hover {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(40,167,69,0.3);
+}
+
+/* Time Slots Grid */
+.row > .col-md-3 {
+  margin-bottom: 18px;
+}
+
+/* Badges */
+.badge {
+  padding: 8px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.badge.bg-success {
+  background: linear-gradient(135deg, #28a745, #20c997) !important;
+  color: #fff;
+}
+
+/* Alerts */
+.alert {
+  border: none;
+  border-radius: 10px;
+  padding: 18px 22px;
+  border-left: 4px solid;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.alert-info {
+  background-color: #d1ecf1;
+  border-left-color: #17a2b8;
+  color: #0c5460;
+}
+
+.alert-warning {
+  background-color: #fff3cd;
+  border-left-color: #ffc107;
+  color: #856404;
+}
+
+/* List Group */
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid #dee2e6;
+  padding: 14px 0;
+  color: #2d3748;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+.list-group-item i {
+  margin-right: 12px;
+  color: #3f51b5;
+}
+
+/* Card Headers */
+.card-header {
+  border-radius: 14px 14px 0 0 !important;
+  padding: 18px 22px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.card-header.bg-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  color: #fff;
+}
+
+.card-header.bg-success {
+  background: linear-gradient(135deg, #28a745, #20c997) !important;
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .doctor-card {
+    margin-bottom: 20px;
+  }
+
+  .btn-group .btn {
+    font-size: 0.9rem;
+    padding: 8px 10px;
+  }
+
+  .doctor-avatar-large {
+    font-size: 4rem;
+    height: 110px;
+    width: 110px;
+  }
+
+  .col-md-3 {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+}
+
+/* Time Period Sections */
+.period-section {
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa, #ffffff);
+  border-radius: 12px;
+  border-left: 4px solid #3f51b5;
+  transition: all 0.3s ease;
+}
+
+.period-section:hover {
+  box-shadow: 0 6px 20px rgba(63, 81, 181, 0.15);
+  transform: translateY(-2px);
+}
+
+.period-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 16px;
+}
+
+.period-header i {
+  font-size: 1.8rem;
+  color: #3f51b5;
+}
+
+.period-header .period-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #1f3c88;
+  flex: 1;
+}
+
+.period-header .badge {
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+
+/* Slot Buttons */
+.slot-button {
+  border: 2px solid #28a745;
+  color: #28a745;
+  font-weight: 600;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.slot-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(40, 167, 69, 0.1);
+  transition: left 0.3s ease;
+}
+
+.slot-button:hover {
+  border-color: #28a745;
+  background-color: #28a745;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(40, 167, 69, 0.3);
+}
+
+.slot-button:hover::before {
+  left: 100%;
+}
+
+.slot-button:active {
+  transform: translateY(-1px);
+}
+
+/* Animations */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card,
+.doctor-card {
+  animation: slideIn 0.4s ease;
+}
+
+/* === Specialization Themes === */
+.card.general-practitioner { border-top: 4px solid #6c757d; }
+.card.cardiology { border-top: 4px solid #e53935; }
+.card.gastroenterology { border-top: 4px solid #43a047; }
+.card.orthopedics { border-top: 4px solid #1e88e5; }
+.card.dermatology { border-top: 4px solid #8e24aa; }
+.card.neurology { border-top: 4px solid #fbc02d; }
+.card.pediatrics { border-top: 4px solid #ff7043; }
+.card.gynecology { border-top: 4px solid #d81b60; }
+
+/* Avatar Variants */
+.doctor-avatar.general-practitioner { background: linear-gradient(135deg, #9e9e9e, #6c757d); }
+.doctor-avatar.cardiology { background: linear-gradient(135deg, #ff5252, #e53935); }
+.doctor-avatar.gastroenterology { background: linear-gradient(135deg, #66bb6a, #43a047); }
+.doctor-avatar.orthopedics { background: linear-gradient(135deg, #42a5f5, #1e88e5); }
+.doctor-avatar.dermatology { background: linear-gradient(135deg, #ab47bc, #8e24aa); }
+.doctor-avatar.neurology { background: linear-gradient(135deg, #ffd54f, #fbc02d); }
+.doctor-avatar.pediatrics { background: linear-gradient(135deg, #ff8a65, #ff7043); }
+.doctor-avatar.gynecology { background: linear-gradient(135deg, #ec407a, #d81b60); }
+
+/* Additional small tweaks for clarity */
+.doctor-card .card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f3c88;
+}
+
+.doctor-card .card-text {
+  margin-bottom: 10px;
+}
+
+.doctor-card .small.text-muted {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* Make the "View Schedule" button subtle */
+.doctor-card .btn-sm.btn-primary {
+  background: linear-gradient(135deg, #3f51b5, #1f3c88);
+  border: none;
+  box-shadow: 0 6px 12px rgba(63,81,181,0.12);
+}
+
+/* Sticky sidebar adjustments */
+.sticky-top {
+  position: sticky;
+}
+
+/* Ensure badges and small text scale nicely on small screens */
+@media (max-width: 480px) {
+  .badge {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  .doctor-avatar {
+    height: 80px;
+    width: 80px;
+    font-size: 3rem;
+  }
+
+  .doctor-avatar-large {
+    height: 100px;
+    width: 100px;
+    font-size: 4rem;
+  }
+}

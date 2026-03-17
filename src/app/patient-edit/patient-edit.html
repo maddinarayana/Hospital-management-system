@@ -1,0 +1,24 @@
+<div class="edit-patient">
+  <h2>✏️ Edit Patient</h2>
+
+  <div class="edit-card">
+    <input [(ngModel)]="patient.name" placeholder="Name" />
+    <input [(ngModel)]="patient.age" type="number" placeholder="Age" />
+    <select [(ngModel)]="patient.gender">
+      <option value="" disabled>Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+    <input
+      [(ngModel)]="patient.phone"
+      placeholder="Phone (+91)"
+      type="tel"
+      maxlength="14"
+      (input)="patient.phone = formatPhone(patient.phone)"
+    />
+
+    <button (click)="updatePatient()">Update Patient</button>
+    <p *ngIf="successMessage">{{ successMessage }}</p>
+  </div>
+</div>

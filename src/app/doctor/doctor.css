@@ -1,0 +1,272 @@
+/* General doctor page */
+.doctor-page {
+  padding: 30px;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f6fa;
+  min-height: 100vh;
+}
+
+.title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f3c88;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* Toast messages */
+.toast {
+  background: #4caf50;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  margin: 10px auto;
+  max-width: 400px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.error-toast {
+  background: #f44336;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  margin: 10px auto;
+  max-width: 400px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Doctor Table */
+.doctor-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.doctor-table th,
+.doctor-table td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.doctor-table th {
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.doctor-table tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.doctor-table tbody tr:hover {
+  background: #e8f0fe;
+  transform: scale(1.01);
+  transition: 0.3s;
+}
+
+/* Buttons inside table */
+.doctor-table button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+  margin: 2px;
+}
+
+.edit-btn { background: #f39c12; }
+.edit-btn:hover { background: #e67e22; }
+
+.delete-btn { background: #e74c3c; }
+.delete-btn:hover { background: #c0392b; }
+
+.doctor-table td[colspan="5"] {
+  font-style: italic;
+  color: #666;
+  text-align: center;
+  padding: 15px;
+}
+
+/* Floating Add Doctor button */
+.add-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.add-btn:hover {
+  background: linear-gradient(135deg, #3f51b5, #1f3c88);
+  transform: translateY(-2px);
+}
+
+/* Full-page Add/Edit form */
+.add-doctor {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+  padding: 40px;
+}
+
+.doctor-form {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: slideUp 0.5s ease;
+}
+
+.doctor-form h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #1f3c88, #3f51b5);
+  -webkit-text-fill-color: transparent;
+}
+
+/* Inputs and selects */
+.doctor-form input,
+.doctor-form select {
+  padding: 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.doctor-form input:focus,
+.doctor-form select:focus {
+  border-color: #1f3c88;
+  box-shadow: 0 0 8px rgba(31,60,136,0.3);
+  outline: none;
+}
+
+/* Validation error messages */
+.error {
+  color: #c0392b;
+  font-size: 0.85rem;
+  margin-top: -8px;
+  display: block;
+}
+
+/* Action buttons in form */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-actions button:first-child {
+  background: linear-gradient(135deg, #1f3c88, #3f51b5);
+  color: #fff;
+}
+
+.form-actions button:first-child:hover {
+  background: linear-gradient(135deg, #3f51b5, #1f3c88);
+  transform: translateY(-2px);
+}
+
+.form-actions button:last-child {
+  background: #f44336;
+  color: #fff;
+}
+
+.form-actions button:last-child:hover {
+  background: #c62828;
+  transform: translateY(-2px);
+}
+
+/* Animation for form load */
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #fff;
+  background: #667eea;
+  padding: 1rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Toast messages */
+.error-toast {
+  background: #f56565;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  margin: 1rem auto;
+  text-align: center;
+  border-radius: 6px;
+  max-width: 600px;
+  font-weight: 600;
+}
+
+.success-toast {
+  background: #48bb78;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  margin: 1rem auto;
+  text-align: center;
+  border-radius: 6px;
+  max-width: 600px;
+  font-weight: 600;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+}

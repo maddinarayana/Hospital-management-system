@@ -1,0 +1,46 @@
+.features-container {
+  min-height: 100vh;
+  padding: 40px;
+  background: linear-gradient(135deg,#2d80d4,#f66ada);
+}
+ 
+.features-title {
+  text-align: center;
+  font-size: 52px;
+  margin-bottom: 50px;
+}
+ 
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+ 
+.feature-card {
+  background: rgb(186, 213, 219);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+ 
+.feature-card:hover {
+  transform: scale(1.05);
+  background: #f5faff;
+}
+ 
+.icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+ 
+.feature-card h2 {
+  margin: 10px 0;
+}
+ 
+.feature-card p {
+  color: gray;
+}
+ 

@@ -1,0 +1,22 @@
+<div class="report-container">
+  <h1 class="report-title">Doctor-wise Patient Report</h1>
+ 
+  <table class="report-table">
+    <thead>
+      <tr>
+        <th>Doctor Name</th>
+        <th>Specialization</th>
+        <th>Total Patients</th>
+      </tr>
+    </thead>
+ 
+    <tbody>
+      <tr *ngFor="let row of reportData">
+        <td>{{ row.doctorName }}</td>
+        <td>{{ row.specialization }}</td>
+        <td>{{ row.totalPatients }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+ 

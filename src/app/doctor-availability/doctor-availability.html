@@ -1,0 +1,177 @@
+<div class="container-fluid mt-5">
+  <div class="row">
+    <div class="col-md-12">
+      <h1 class="mb-4">
+        <i class="bi bi-calendar-check"></i> Doctor Availability & Schedule
+      </h1>
+
+      <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <label for="specialization" class="form-label">Filter by Specialization</label>
+              <select
+                id="specialization"
+                class="form-select"
+                [(ngModel)]="selectedSpecialization"
+                (change)="filterBySpecialization()"
+              >
+                <option value="">All Specializations</option>
+                <option *ngFor="let spec of specializations" [value]="spec">{{ spec }}</option>
+              </select>
+            </div>
+            <div class="col-md-6 d-flex align-items-end justify-content-end">
+              <p class="text-muted mb-0">Found <strong>{{ filteredDoctors.length }}</strong> doctor(s)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div *ngIf="selectedDoctor === null" class="col-md-12">
+          <div class="row">
+            <div *ngFor="let doctor of filteredDoctors" class="col-md-6 col-lg-4 mb-4">
+              <div
+                class="card doctor-card shadow-sm h-100"
+                (click)="selectDoctor(doctor)"
+                [ngClass]="getSpecializationClass(doctor.specialization)"
+              >
+                <div class="card-body">
+                  <div class="doctor-avatar mb-3" [ngClass]="getSpecializationClass(doctor.specialization)">
+                    {{ getFirstLetter(doctor.doctorName) }}
+                  </div>
+                  <h5 class="card-title">{{ doctor.doctorName }}</h5>
+                  <p class="card-text text-primary"><strong>{{ doctor.specialization }}</strong></p>
+                  <p class="small text-muted">
+                    <i class="bi bi-briefcase"></i> {{ doctor.experience }} years experience
+                  </p>
+                  <p class="small text-muted">{{ doctor.bio }}</p>
+                  <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="badge bg-success">₹{{ doctor.consultationFee }}</span>
+                    <button class="btn btn-sm btn-primary">View Schedule</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="filteredDoctors.length === 0" class="alert alert-info text-center mt-4">
+            <p>No doctors found for the selected specialization. Please try another.</p>
+          </div>
+        </div>
+
+        <div *ngIf="selectedDoctor !== null" class="col-md-12">
+          <button class="btn btn-secondary mb-3" (click)="closeDetails()">
+            <i class="bi bi-arrow-left"></i> Back to List
+          </button>
+
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card shadow-sm sticky-top" style="top: 20px;">
+                <div class="card-body text-center">
+                  <div class="doctor-avatar-large mb-3" [ngClass]="getSpecializationClass(selectedDoctor.specialization)">
+                    {{ getFirstLetter(selectedDoctor.doctorName) }}
+                  </div>
+                  <h4>{{ selectedDoctor.doctorName }}</h4>
+                  <p class="text-primary mb-3"><strong>{{ selectedDoctor.specialization }}</strong></p>
+
+                  <div class="mb-3 text-start">
+                    <p class="small mb-1"><strong>Qualification:</strong></p>
+                    <p class="small text-muted mb-0">{{ selectedDoctor.qualification }}</p>
+                  </div>
+
+                  <div class="mb-3 text-start">
+                    <p class="small mb-1"><strong>Experience:</strong></p>
+                    <p class="small text-muted mb-0">{{ selectedDoctor.experience }} years</p>
+                  </div>
+
+                  <div class="mb-3 text-start">
+                    <p class="small mb-1"><strong>Consultation Fee:</strong></p>
+                    <h5 class="text-success mb-0">₹{{ selectedDoctor.consultationFee }}</h5>
+                  </div>
+
+                  <div class="alert alert-info small mt-3 text-start">
+                    <strong>About:</strong>
+                    <p class="mb-0">{{ selectedDoctor.bio }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-8">
+              <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                  <h5 class="mb-0">Available Time Slots</h5>
+                </div>
+                <div class="card-body">
+                  <div class="mb-4">
+                    <label class="form-label"><strong>Select Day</strong></label>
+                    <div class="btn-group w-100" role="group">
+                      <button
+                        *ngFor="let day of daysOfWeek"
+                        type="button"
+                        class="btn btn-outline-primary"
+                        [class.active]="selectedDay === day"
+                        (click)="selectedDay = day"
+                        [disabled]="getWorkingHours().length === 0"
+                      >
+                        {{ getDayDisplay(day) }}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div *ngIf="getWorkingHours().length > 0; else noSlots">
+                    <label class="form-label"><strong>Select Time Slot</strong></label>
+                    <div *ngFor="let period of getSlotsByPeriod() | keyvalue" class="period-section mb-4">
+                      <div class="period-header mb-3">
+                        <i [ngClass]="'bi ' + getPeriodIcon(period.key)"></i>
+                        <span class="period-title">{{ period.key }}</span>
+                        <span class="badge" [ngClass]="'bg-' + getPeriodColor(period.key)">
+                          {{ period.value.length }} slots
+                        </span>
+                      </div>
+                      <div *ngIf="period.value.length > 0" class="row g-2">
+                        <div *ngFor="let slot of period.value" class="col-md-4 col-lg-3">
+                          <button
+                            class="btn btn-outline-success w-100 slot-button"
+                            (click)="bookAppointment(slot)"
+                            title="Book appointment at {{ slot }}"
+                          >
+                            <i class="bi bi-calendar-check me-2"></i>{{ slot }}
+                          </button>
+                        </div>
+                      </div>
+                      <div *ngIf="period.value.length === 0" class="alert alert-light text-muted mb-0">
+                        <small><i class="bi bi-info-circle"></i> No slots available</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <ng-template #noSlots>
+                    <div class="alert alert-warning">
+                      <i class="bi bi-exclamation-circle"></i> Not available on {{ getDayDisplay(selectedDay) }}
+                    </div>
+                  </ng-template>
+                </div>
+              </div>
+
+              <div *ngIf="bookedSlots.length > 0" class="card mt-4 shadow-sm">
+                <div class="card-header bg-success text-white">
+                  <h5 class="mb-0">Your Booked Appointments</h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group">
+                    <li *ngFor="let appointment of bookedSlots" class="list-group-item">
+                      <i class="bi bi-check-circle text-success"></i> {{ appointment }}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<div class="dashboard-wrapper">
+ 
+  <h1 class="main-title">👋 Welcome to Hospital Management Dashboard</h1>
+  <p class="subtitle">
+    Manage Patients, Doctors and Appointments efficiently.
+  </p>
+ 
+  <!-- KEY STATISTICS -->
+  <div class="statistics-section">
+ 
+    <h1 class="stats-title">📊 Key Statistics</h1>
+ 
+    <div class="stats-grid">
+ 
+      <div *ngFor="let stat of stats"
+           class="stat-card"
+           [style.border-left-color]="stat.color"
+           [class.clickable]="stat.route"
+           (click)="navigateToComponent(stat.route)">
+ 
+        <div class="stat-icon">{{ stat.icon }}</div>
+ 
+        <div class="stat-content">
+          <h3>{{ stat.title }}</h3>
+ 
+          <p class="stat-value">
+            {{ stat.value }}
+            <span *ngIf="stat.title === 'Patient Satisfaction'"> / 5</span>
+          </p>
+ 
+          <p class="stat-subtext">{{ stat.subtext }}</p>
+        </div>
+ 
+      </div>
+ 
+    </div>
+  </div>
+ 
+  <!-- BIG FEATURES BUTTON -->
+  <div class="features-btn-box">
+    <button routerLink="/features" class="features-btn">
+      🎯 Features & Modules
+    </button>
+  </div>
+ 
+</div>
+ 
